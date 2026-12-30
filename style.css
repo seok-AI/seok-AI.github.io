@@ -42,3 +42,20 @@ article {gap:3px}
 footer {flex-wrap:wrap;gap:6px}
 }
 @media(max-width:400px){nav a:first-child{display:none}nav{justify-content:space-between}}
+article[id] {scroll-margin-top:24px}
+article:target {background:rgba(18,90,174,.06);outline:6px solid rgba(18,90,174,.06);border-radius:4px}
+header .role {margin:12px 0 2px;font-size:18px;color:inherit}
+.role a {font-weight:600}
+header .advisor {margin:0;font-size:15px;color:#596b82}
+header .interests {margin:17px 0;max-width:55ch;text-wrap:pretty}
+@media(max-width:740px){
+  header .role {margin:0;font-size:16px}
+  header .advisor {margin-top:-10px;font-size:14px}
+  header .interests {margin:0}
+}
+.role a {white-space:nowrap}
+.role a::before {content:"· ";color:#596b82}
+@media(max-width:430px){
+  .role a {display:block}
+  .role a::before {content:none}
+}
