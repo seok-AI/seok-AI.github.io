@@ -169,8 +169,8 @@ h2:before{display:none}
 .actions a:hover,.actions button:hover,.actions button[aria-expanded=true],#copy:hover{color:white}
 section:not(#paper) article{font-weight:400;gap:20px;border:none;margin:0;padding:14px 0;font-size:15px;line-height:1.7}
 section:not(#paper) article+article{border-top:1px solid var(--line)}
-article>time{font-size:13px;font-weight:500}
-article time,.source time{color:#555}
+article>time{font-size:14px;font-weight:600}
+article time,.source time{color:#343e49}
 article a time{font:inherit}
 #joining{color:#fff}
 footer{margin-top:52px}
