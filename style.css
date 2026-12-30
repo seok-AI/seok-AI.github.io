@@ -6,7 +6,7 @@ a:hover{text-decoration:underline;text-underline-offset:4px}
 nav,footer{display:flex;align-items:center;gap:30px;padding:17px var(--pad);font-size:14px;font-weight:600;background:white}
 nav a:first-child,footer span{margin-right:auto;font-size:18px;font-weight:800}
 header{background:linear-gradient(135deg,var(--deep),var(--blue) 50%,var(--light));color:white;display:grid;grid-template-columns:1fr 20%;align-items:center;gap:5%;padding:48px var(--pad)}
-header img{width:100%;max-width:192px;border:4px solid #ffffff40;border-radius:18px;box-shadow:0 12px 35px #13173d44}
+header img{width:100%;max-width:176px;border:1px solid #ffffff40;border-radius:14px;box-shadow:0 4px 14px #13173d20}
 h1,h2,h3,p,figure{margin:0}
 h1{font-size:clamp(35px,4vw,48px);line-height:1.18;letter-spacing:-1.6px;font-weight:800}
 small{font-size:19px;letter-spacing:0;font-weight:400;color:#ffffffde}
@@ -62,7 +62,7 @@ nav a:first-child{display:none}
 nav{justify-content:space-between}
 header{grid-template-columns:1fr 76px;gap:12px;padding-block:28px}
 header>div{display:contents}
-header img{grid-area:1/2;border-radius:10px;border-width:2px}
+header img{grid-area:1/2;border-radius:10px;border-width:1px}
 header p,.links{grid-column:1/-1;margin:0;font-size:15px}
 h1{font-size:clamp(24px,7.3vw,30px)}
 header .role,header .interests{font-size:15px;margin:0}
@@ -138,17 +138,17 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 @media(max-width:600px){.method{display:grid}.method li+li:before{content:"↓ "}}
 
 /* PIER Lab home and bibliography layout */
-:root{--pad:max(5vw,calc((100% - 1070px)/2));scroll-padding-top:112px}
+:root{--pad:max(5vw,calc((100% - 1070px)/2));scroll-padding-top:83px}
 body{font-weight:300;line-height:1.7}
-nav{min-height:94px;gap:26px}
+nav{min-height:68px;gap:26px}
 nav a:first-child{display:flex;align-items:center;gap:14px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
 nav a:not(:first-child){font-weight:500;color:var(--ink)}
 nav a[aria-current]{color:var(--blue);font-weight:700}
-header{padding-block:80px 70px}
+header{padding-block:50px 46px}
 .eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12.8px;color:#ffffffde;margin-bottom:16px}
 h1{font-size:44.8px;line-height:1.15}
-.interests{font-size:16.8px;margin-bottom:32px;line-height:1.8}
-.links a{font-size:15px;line-height:22px;padding:14px 22px;border:2px solid #ffffffd9;border-radius:12px}
+.interests{font-size:16.8px;margin-bottom:20px;line-height:1.65}
+.links a{font-size:15px;line-height:22px;padding:10px 18px;border:1px solid #ffffffbc;border-radius:9px}
 section,section:nth-of-type(even){padding-block:48px 0;background:transparent}
 h2{font-size:24px;letter-spacing:normal}
 h2:before{display:none}
@@ -202,7 +202,7 @@ section:not(#paper) article{gap:4px}
 .back{bottom:12px;right:10px}
 }
  .venue .cited{width:100%;text-align:center}
-:root{--deep:#081d36;--light:#26768b;--base:color-mix(in srgb,#124676 3%,white)}
+:root{--deep:#081d36;--light:#3d667c;--base:color-mix(in srgb,#124676 3%,white)}
 .venue-preview-card{position:relative;display:grid;place-items:center;background:white}
 .venue-preview-card img{width:94%}
 #wacv-2025 .venue-preview-card img{position:absolute;width:235%;max-width:none;left:-16.2%;top:-86%}
@@ -211,3 +211,21 @@ footer{background:var(--deep)}
 article:target{outline:4px solid color-mix(in srgb,var(--blue) 9%,white)}
 #paper article:hover{border-color:color-mix(in srgb,var(--blue) 35%,white)}
 #experience a{--blue:#2d3a8c}
+
+@media(min-width:701px){nav{padding-block:12px}nav img{width:40px;height:40px}}
+@media(max-width:700px){
+  header{padding-block:24px;row-gap:10px}
+  header .eyebrow{margin:0}
+  header .interests{font-size:15px;line-height:1.5;margin:0 0 4px}
+  header .advisor{margin-top:-6px}
+}
+
+/* Keep the original citation row in place without advertising the reveal. */
+.citation-slot{width:100%;height:24px;text-align:center}
+.citation-slot:not(.revealed) .cited{display:none}
+.citation-slot button{
+  appearance:none;width:100%;height:100%;vertical-align:top;
+  padding:0;border:0;background:transparent;box-shadow:none;
+  cursor:default;-webkit-tap-highlight-color:transparent;
+}
+.citation-slot .cited{vertical-align:top;text-decoration:none}

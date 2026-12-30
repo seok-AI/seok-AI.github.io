@@ -64,3 +64,15 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
   });
   document.querySelectorAll('section').forEach(section=>observer.observe(section));
 }
+
+for (const slot of document.querySelectorAll('.citation-slot')) {
+  const count = slot.querySelector('.cited');
+  const reveal = slot.querySelector('button');
+  if (!count || count.hidden) continue;
+  reveal.hidden = false;
+  reveal.onclick = () => {
+    reveal.hidden = true;
+    slot.classList.add('revealed');
+    if (reveal.matches(':focus-visible')) count.focus({preventScroll: true});
+  };
+}

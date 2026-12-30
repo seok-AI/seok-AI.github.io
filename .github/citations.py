@@ -31,7 +31,7 @@ def refresh(data):
     updated, matches = re.subn(r'<!--citation-->.*?<!--/citation-->',
         f'<!--citation--><a class="cited" href="https://scholar.google.com/citations?view_op=view_citation&amp;user=VYQzVrIAAAAJ&amp;citation_for_view={PAPER}"'+
         ('' if count else ' hidden')+f'>Cited by {count}</a><!--/citation-->',source)
-    updated, dates = re.subn(r'<time id="checked">.*?</time>',f'<time id="checked">{today}</time>',updated)
+    updated, dates = re.subn(r'<time id="checked" hidden>.*?</time>',f'<time id="checked" hidden>{today}</time>',updated)
     if matches != 1 or dates != 1:
         raise ValueError('Unexpected markup')
     tmp = INDEX.with_suffix('.tmp')
