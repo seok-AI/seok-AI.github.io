@@ -59,3 +59,4 @@ header .interests {margin:17px 0;max-width:55ch;text-wrap:pretty}
   .role a {display:block}
   .role a::before {content:none}
 }
+@media(max-width:490px){header .links {display:grid;grid-template-columns:max-content max-content;gap:10px 18px}}
