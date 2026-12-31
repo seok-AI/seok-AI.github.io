@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wonseok Choi · Robot Learning & Computer Vision</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=motion1">
 <meta name="description" content="Wonseok Choi’s research on robot learning, vision-language-action models and humanoid robotics. Experiments, papers and CV.">
 <link rel="canonical" href="https://seok-ai.github.io/">
 <link rel="icon" href="favicon.svg">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://seok-ai.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://seok-ai.github.io/#wonseok", "name": "Wonseok Choi", "alternateName": "최원석", "url": "https://seok-ai.github.io/", "image": "https://seok-ai.github.io/wonseok_choi.jpg", "sameAs": ["https://github.com/seok-AI", "https://scholar.google.com/citations?user=VYQzVrIAAAAJ"]}, {"@type": "ScholarlyArticle", "name": "Enhancing Visual Classification using Comparative Descriptors", "url": "https://doi.org/10.1109/WACV61041.2025.00515", "datePublished": "2025", "author": [{"@type": "Person", "name": "Hankyeol Lee"}, {"@type": "Person", "name": "Gawon Seo"}, {"@id": "https://seok-ai.github.io/#wonseok"}, {"@type": "Person", "name": "Geunyoung Jung"}, {"@type": "Person", "name": "Kyungwoo Song"}, {"@type": "Person", "name": "Jiyoung Jung"}]}]}</script>
-<script defer src="profile.js"></script>
+<script defer src="profile.js?v=motion1"></script>
 </head>
 <body id="top">
 <nav><a href="#top" aria-label="Wonseok Choi"><img src="mark.svg" width="46" height="46" alt=""></a><a href="#research">Research</a><a href="#paper">Publications</a><a href="#experience">Experience</a></nav>
@@ -49,14 +49,25 @@
 <section id="paper">
 <h2>Publications</h2>
 <article id="kroc-2027"><div class="venue"><strong>KRoC</strong><a class="venue-preview-card" href="https://kros.org/eng/sub/sub02_1.asp"><img src="kros.svg" alt="Korea Robotics Society (KROS), organizer of KRoC"></a></div><div>
+<button class="expand" aria-expanded="false" aria-controls="kroc-video" aria-label="Toggle Franka video"></button>
 <h3><a href="https://kros.org/Admin/Conference/PopAbstractView.asp?nNO=6036&amp;CODE=CC20260604">Do Pretrained Visual Encoders Discriminate Robot Actions? A Filter-Based Visuomotor Policy</a></h3>
 <p>N. Kim, <b>W. Choi</b>, D. Kim, and K. Jang</p>
 <p class="conference">Korea Robotics Society Annual Conference, <time>2027</time></p>
 <div class="actions">
+<button aria-controls="kroc-video" aria-expanded="false">Video</button>
 <a href="https://kros.org/Session/SessionViewDetail.asp?sNO=221&amp;sRommNm=%B4%D9%C0%CC%BE%C6%B8%F3%B5%E5&amp;cNo=105&amp;AC=1">Program ↗</a>
 <button aria-controls="kroc-abstract" aria-expanded="false">Abstract</button>
 <button aria-controls="kroc-bib" aria-expanded="false">BibTeX</button>
-<a href="#research">Demos ↑</a></div>
+</div>
+<div id="kroc-video" hidden>
+  <div class="inline-player">
+    <a href="https://youtu.be/1UGTUN5sOFA" class="preview" data-video="1UGTUN5sOFA" aria-label="Play Franka cup hanging demo">
+      <img src="franka.jpg" loading="lazy" alt="">
+      <span>▶ Play video</span>
+    </a>
+  </div>
+  <div class="film-caption">Franka · Cup hanging <a href="https://youtu.be/1UGTUN5sOFA">YouTube ↗</a></div>
+</div>
 <div id="kroc-abstract" hidden>
 <p>Recent visuomotor policies, from small imitation-learning models to large vision-language-action models, mostly rely on visual encoders pretrained on large image or image-text datasets. However, whether such pretraining transfers to robot control has not been systematically verified. In this paper, we map robot actions into the latent space of frozen visual encoders to measure their action discriminability, and show that a small policy using only simple fixed filters achieves success rates competitive with pretrained encoders.</p><p>On LIBERO, fixed filters without learnable parameters achieved higher action discriminability than all three pretrained encoders: ResNet-50, Qwen2.5-VL, and DINOv2+SigLIP. Pretraining improved action discriminability over random initialization only for the ViT-based encoder and lowered it for ResNet-50.</p><p>Based on this observation, a policy using only these filters achieved success rates comparable to pretrained encoders across five LIBERO suites, with the highest success on the LIBERO-Long suite (92.1% vs. 87.2‒89.7%). On a real robot, it matched or exceeded all compared policies under unseen-object and paraphrased-instruction conditions (50.0% and 73.3%).</p>
 <p><strong>Keywords</strong> · Imitation Learning, Visuomotor Policy, Visual Representation, Contrastive Learning, Robot Manipulation</p>
@@ -70,6 +81,7 @@
 }</pre></div>
 </div></article>
 <article id="wacv-2025"><div class="venue"><strong>WACV</strong><a class="venue-preview-card" href="https://wacv2025.thecvf.com/"><img src="wacv-2025.webp" alt="WACV 2025 · Tucson, Arizona"></a><div class="citation-slot"><button type="button" aria-label="Show citation count" hidden></button><!--citation--><a class="cited" href="https://scholar.google.com/citations?view_op=view_citation&amp;user=VYQzVrIAAAAJ&amp;citation_for_view=VYQzVrIAAAAJ:u5HHmVD_uO8C">Cited by 8</a><!--/citation--></div></div><div>
+<button class="expand" aria-expanded="false" aria-controls="abstract" aria-label="Toggle WACV abstract"></button>
 <h3><a href="https://arxiv.org/pdf/2411.05357">Enhancing Visual Classification using Comparative Descriptors</a></h3>
 <p>H. Lee, G. Seo, <b>W. Choi</b>, G. Jung, K. Song, and J. Jung</p>
 <p class="conference">IEEE/CVF Winter Conference on Applications of Computer Vision, <time>2025</time></p>

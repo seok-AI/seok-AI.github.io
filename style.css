@@ -127,10 +127,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
   @keyframes arrive{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .links a:hover{transform:translateY(-2px);box-shadow:0 8px 16px #11153540}
+  .links a:hover{transform:translateY(-3px);box-shadow:0 8px 16px #11153540}
   .demos>div:hover{transform:translateY(-6px);box-shadow:0 10px 25px #20285120}
-  .demos>div:hover img{transform:translateX(-50%) scale(1.03)}
-  #paper article:hover{transform:translateY(-3px);border-color:#bac4ea;box-shadow:0 6px 20px #20285115}
+  .demos>div:hover img{transform:translateX(-50%) scale(1.06)}
+  #paper article:not(.expanded):hover{transform:translateY(-4px);border-color:#bac4ea;box-shadow:0 6px 20px #20285115}
 }
 .method{display:flex;align-items:center;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 12px;padding:0;font-size:13px;font-weight:600;color:var(--blue)}
 .method li{padding:5px 9px;border-radius:6px;background:#e4e9fc}
@@ -234,3 +234,33 @@ article:target{outline:4px solid color-mix(in srgb,var(--blue) 9%,white)}
 #kroc-2027 .status{font-weight:600;color:var(--blue)}
 #paper article>div{min-width:0} #paper pre{overflow-wrap:anywhere;white-space:pre-wrap}
 #paper #kroc-abstract strong{white-space:normal;display:inline;background:none;padding:0;color:inherit;font-size:inherit;margin:0}
+
+/* Publication controls and inline video */
+#paper article{cursor:pointer}
+.paper-panel{cursor:auto;scroll-margin-bottom:24px}
+.expand{float:right;display:grid;place-items:center;margin:0 0 6px 12px;width:32px;height:32px;border:1px solid var(--line);background:white;color:var(--blue);border-radius:50%;cursor:pointer}
+.expand::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+.expand[aria-expanded=true]::before{transform:translateY(2px) rotate(225deg)}
+.expand:hover,.expand[aria-expanded=true]{background:#edf4fa}
+#kroc-video{margin-top:18px;max-width:700px}
+.inline-player{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0e1720;border-radius:10px}
+.inline-player iframe{height:100%;max-height:none}
+.preview{position:absolute;inset:0;overflow:hidden}
+.preview img{position:absolute;left:53%;height:410%;top:-161%;transform:translateX(-50%)}
+.preview span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;background:#081d36ec;border-radius:24px;padding:8px 18px;font-weight:600;white-space:nowrap}
+.preview:hover span{background:var(--blue)}
+.film-caption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-top:7px;font-size:14px}
+header{position:relative;isolation:isolate}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .expand::before{transition:transform .22s}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(440px circle at var(--spot-x,50%) var(--spot-y,50%),#93d8ff29,transparent);opacity:0;transition:opacity .35s}
+  header:hover::before{opacity:1}
+  header img,nav img,.copy,.back{transition:transform .25s,box-shadow .25s}
+  header img:hover{transform:translateY(-6px);box-shadow:0 14px 30px #04162855}
+  nav a:first-child:hover img{transform:rotate(-6deg) scale(1.06)}
+  .actions>*:hover,.copy:hover{transform:translateY(-2px);box-shadow:0 6px 14px #12467633}
+  .back:hover{transform:translateY(-3px)}
+}
