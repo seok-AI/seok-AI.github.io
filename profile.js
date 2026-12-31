@@ -41,8 +41,32 @@ for (const paper of document.querySelectorAll('#paper article')) {
     }
     const slide = panel.closest('.paper-panel');
     button.onclick = () => {
+      if (paper.id === 'kroc-2027') {
+        for (const other of paper.querySelectorAll('.paper-panel.open')) {
+          if (other === slide) continue;
+          other.classList.remove('open');
+          other.inert = true;
+          for (const item of controls) {
+            if (other.contains(document.getElementById(item.getAttribute('aria-controls')))) {
+              item.setAttribute('aria-expanded','false');
+            }
+          }
+        }
+      }
       const open = slide.classList.toggle('open');
       slide.inert = !open;
+      if (open && paper.id === 'kroc-2027') {
+        requestAnimationFrame(async () => {
+          await Promise.allSettled(slide.getAnimations().map(a => a.finished));
+          if (slide.inert) return;
+          const top = paper.querySelector('.actions').getBoundingClientRect().top;
+          const bottom = panel.getBoundingClientRect().bottom + 20;
+          const ceiling = document.querySelector('nav').offsetHeight + 14;
+          if (bottom > innerHeight && top > ceiling) {
+            window.scrollBy({top: Math.min(top - ceiling, bottom - innerHeight)});
+          }
+        });
+      }
       for (const control of controls) {
         if (control.getAttribute('aria-controls') === panel.id) {
           control.setAttribute('aria-expanded', String(open));
@@ -121,3 +145,23 @@ for (const slot of document.querySelectorAll('.citation-slot')) {
     if (reveal.matches(':focus-visible')) count.focus({preventScroll: true});
   };
 }
+
+const replay = document.querySelector('.replay');
+replay.onclick = () => {
+  for (const mark of document.querySelectorAll('.track i')) {
+    for (const animation of mark.getAnimations()) { animation.currentTime = 0; animation.play(); }
+  }
+};
+if (location.hash === '#kroc-2027' && new URLSearchParams(location.search).has('results')) {
+  document.querySelector('#kroc-2027 .paper-title').click();
+  document.querySelector('#kroc-2027').scrollIntoView({behavior:'instant'});
+}
+const rate = document.querySelector('#rate');
+function updateBudget(){
+  const ms = 1000 / Number(rate.value);
+  const chart = rate.closest('.latency');
+  chart.style.setProperty('--budget', (ms / 40 * 100) + '%');
+  chart.querySelector('output').textContent = Number(ms.toFixed(1)) + ' ms per cycle at ' + rate.value + ' Hz';
+}
+rate.addEventListener('change',updateBudget);
+updateBudget();
