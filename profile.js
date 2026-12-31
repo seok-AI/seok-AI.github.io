@@ -25,13 +25,6 @@ hero.addEventListener('pointermove', event => {
   hero.style.setProperty('--spot-y', (event.clientY - bounds.top) + 'px');
 });
 
-const videoPanel = document.querySelector('#kroc-video');
-const preview = videoPanel.querySelector('.preview');
-function stopInline() {
-  videoPanel.querySelector('iframe')?.remove();
-  preview.hidden = false;
-}
-
 for (const paper of document.querySelectorAll('#paper article')) {
   const controls = paper.querySelectorAll('button[aria-controls]');
   for (const button of controls) {
@@ -45,10 +38,6 @@ for (const paper of document.querySelectorAll('#paper article')) {
         }
       }
       paper.classList.toggle('expanded', !!paper.querySelector('.paper-panel:not([hidden])'));
-      if (panel === videoPanel && panel.hidden) stopInline();
-      if (panel === videoPanel && !panel.hidden) {
-        panel.scrollIntoView({block: 'nearest'});
-      }
     };
   }
   paper.addEventListener('click', event => {
@@ -72,22 +61,15 @@ copy.onclick=async()=>{
 
 }
 const player=document.querySelector('dialog');
-for(const link of document.querySelectorAll('.play, .preview')){
+for(const link of document.querySelectorAll('.play')){
   link.onclick=event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||!player.showModal)return;
     event.preventDefault();
-    stopInline();
     const frame=document.createElement('iframe');
     frame.title=link.getAttribute('aria-label');
     frame.allow='autoplay; fullscreen; picture-in-picture';
     frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.src='https://www.youtube-nocookie.com/embed/'+link.dataset.video+'?autoplay=1&playsinline=1';
-    if (link === preview) {
-      preview.hidden = true;
-      preview.after(frame);
-      frame.focus({preventScroll:true});
-      return;
-    }
     player.querySelector('a').href=link.href;
     player.append(frame);
     player.showModal();
