@@ -55,7 +55,7 @@ for (const paper of document.querySelectorAll('#paper article')) {
       }
       const open = slide.classList.toggle('open');
       slide.inert = !open;
-      if (open && paper.id === 'kroc-2027') {
+      if (open) {
         requestAnimationFrame(async () => {
           await Promise.allSettled(slide.getAnimations().map(a => a.finished));
           if (slide.inert) return;

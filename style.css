@@ -441,3 +441,12 @@ main :focus-visible:not(header *){outline:3px solid var(--blue);outline-offset:3
 .latency small{display:block;line-height:1.45;margin-top:4px}
 @media(max-width:600px){.latency .plot-head{flex-wrap:wrap}.latency label{width:100%;display:flex;align-items:center;justify-content:space-between}}
 @media(prefers-reduced-motion:no-preference){.latency .track::after{transition:left .3s var(--ease)}}
+
+.waiting{scroll-margin-top:22px}
+.ticks span{white-space:nowrap}
+@media(max-width:500px){
+  .plot{margin-inline:0}
+  .ticks span:first-child{justify-content:flex-start}
+  .ticks span:last-child{justify-content:flex-end}
+  #paper .series strong{margin-right:0}
+}
