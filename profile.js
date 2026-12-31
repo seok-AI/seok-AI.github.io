@@ -1,7 +1,7 @@
 const menu = [...document.querySelectorAll('nav a')];
 const sections = menu.slice(1).map(a => document.querySelector(a.hash));
 function highlight() {
-  document.querySelector(".back").hidden=window.scrollY<380;
+  document.querySelector(".back").classList.toggle("on", scrollY > 500);
   let active = 0;
   sections.forEach((section,i) => {
     if (section.getBoundingClientRect().top <= 125) active = i+1;
@@ -29,20 +29,31 @@ for (const paper of document.querySelectorAll('#paper article')) {
   const controls = paper.querySelectorAll('button[aria-controls]');
   for (const button of controls) {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
-    panel.classList.add('paper-panel');
+    if (panel.hidden) {
+      const slide = document.createElement('div');
+      slide.className = 'paper-panel';
+      const inner = document.createElement('div');
+      panel.before(slide);
+      slide.append(inner);
+      inner.append(panel);
+      panel.hidden = false;
+      slide.inert = true;
+    }
+    const slide = panel.closest('.paper-panel');
     button.onclick = () => {
-      panel.hidden = !panel.hidden;
+      const open = slide.classList.toggle('open');
+      slide.inert = !open;
       for (const control of controls) {
         if (control.getAttribute('aria-controls') === panel.id) {
-          control.setAttribute('aria-expanded', String(!panel.hidden));
+          control.setAttribute('aria-expanded', String(open));
         }
       }
-      paper.classList.toggle('expanded', !!paper.querySelector('.paper-panel:not([hidden])'));
+      paper.classList.toggle('expanded', !!paper.querySelector('.paper-panel.open'));
     };
   }
   paper.addEventListener('click', event => {
     if (event.target.closest('a,button,.paper-panel,.citation-slot') || window.getSelection().toString()) return;
-    paper.querySelector('.expand').click();
+    paper.querySelector('.paper-title').click();
   });
 }
 
@@ -79,14 +90,24 @@ player.querySelector('button').onclick=()=>player.close();
 player.onclick=e=>{if(e.target===player)player.close()};
 player.onclose=()=>player.querySelector('iframe')?.remove();
 
-if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries)if(entry.isIntersecting){
-      entry.target.classList.add('entered');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+if ('IntersectionObserver' in window && motion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('waiting');
       observer.unobserve(entry.target);
     }
-  });
-  document.querySelectorAll('section').forEach(section=>observer.observe(section));
+  }, { rootMargin: '0px 0px -6% 0px' });
+  for (const el of document.querySelectorAll('section h2, .demos > div, section article')) {
+    if (el.getBoundingClientRect().top < innerHeight) continue;
+    el.classList.add('waiting');
+    observer.observe(el);
+  }
+  motion.addEventListener('change', () => {
+    observer.disconnect();
+    document.querySelectorAll('.waiting').forEach(el => el.classList.remove('waiting'));
+  }, {once:true});
 }
 
 for (const slot of document.querySelectorAll('.citation-slot')) {
