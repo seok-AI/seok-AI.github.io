@@ -105,10 +105,10 @@ iframe{border:0;width:100%;aspect-ratio:16/9;display:block;max-height:75vh}
 #paper h3 a{color:inherit}
 .status{color:#874c13;font-size:13px;font-weight:600}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
-.actions a,.actions button,#copy{font:600 13px/1.5 system-ui;color:var(--blue);background:white;border:1px solid #c9cfe5;border-radius:7px;padding:6px 11px;cursor:pointer}
+.actions a,.actions button,.copy{font:600 13px/1.5 system-ui;color:var(--blue);background:white;border:1px solid #c9cfe5;border-radius:7px;padding:6px 11px;cursor:pointer}
 .actions .cited{margin-left:auto;border-color:#e1e5ff;background:#eef0ff}
-.actions a:hover,.actions button:hover,.actions button[aria-expanded=true],#copy:hover{background:var(--blue);color:white;text-decoration:none}
-#bib,#abstract,#kroc-summary{background:#f5f7fc;margin-top:15px;padding:14px;border-radius:10px}
+.actions a:hover,.actions button:hover,.actions button[aria-expanded=true],.copy:hover{background:var(--blue);color:white;text-decoration:none}
+#bib,#abstract,#kroc-abstract,#kroc-bib{background:#f5f7fc;margin-top:15px;padding:14px;border-radius:10px}
 #paper [id] p{margin-top:5px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 .source,.source time{text-align:right;font-size:12px;color:var(--muted);margin-top:15px}
@@ -165,8 +165,8 @@ h2:before{display:none}
 #paper article p{font-size:14px;color:#60606a;margin-top:6px}
 #paper article .conference{font-size:13px;color:var(--blue);font-style:italic;font-weight:500;margin-top:3px}
 .actions{margin-top:16px}
-.actions a,.actions button,#copy{font-size:12.8px;text-transform:uppercase;padding:4px 13px;border-color:#222;border-radius:8px;color:#171717;font-weight:400}
-.actions a:hover,.actions button:hover,.actions button[aria-expanded=true],#copy:hover{color:white}
+.actions a,.actions button,.copy{font-size:12.8px;text-transform:uppercase;padding:4px 13px;border-color:#222;border-radius:8px;color:#171717;font-weight:400}
+.actions a:hover,.actions button:hover,.actions button[aria-expanded=true],.copy:hover{color:white}
 section:not(#paper) article{font-weight:400;gap:20px;border:none;margin:0;padding:14px 0;font-size:15px;line-height:1.7}
 section:not(#paper) article+article{border-top:1px solid var(--line)}
 article>time{font-size:14px;font-weight:600}
@@ -229,3 +229,8 @@ article:target{outline:4px solid color-mix(in srgb,var(--blue) 9%,white)}
   cursor:default;-webkit-tap-highlight-color:transparent;
 }
 .citation-slot .cited{vertical-align:top;text-decoration:none}
+
+#paper #kroc-abstract p{margin:0 0 12px;line-height:1.75}
+#kroc-2027 .status{font-weight:600;color:var(--blue)}
+#paper article>div{min-width:0} #paper pre{overflow-wrap:anywhere;white-space:pre-wrap}
+#paper #kroc-abstract strong{white-space:normal;display:inline;background:none;padding:0;color:inherit;font-size:inherit;margin:0}

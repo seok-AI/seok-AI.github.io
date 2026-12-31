@@ -48,12 +48,26 @@
 </section>
 <section id="paper">
 <h2>Publications</h2>
-<article id="kroc-2027"><div class="venue"><strong>KRoC</strong><a class="venue-preview-card" href="https://kros.org/eng/sub/sub02_1.asp"><img src="kros.svg" alt="Korea Robotics Society (KROS), organizer of KRoC"></a><span class="status">Submitted</span></div><div>
-<h3>Do Pretrained Visual Encoders Discriminate Robot Actions?</h3>
+<article id="kroc-2027"><div class="venue"><strong>KRoC</strong><a class="venue-preview-card" href="https://kros.org/eng/sub/sub02_1.asp"><img src="kros.svg" alt="Korea Robotics Society (KROS), organizer of KRoC"></a><span class="status">Poster · MP4-53</span></div><div>
+<h3><a href="https://kros.org/Admin/Conference/PopAbstractView.asp?nNO=6036&amp;CODE=CC20260604">Do Pretrained Visual Encoders Discriminate Robot Actions? A Filter-Based Visuomotor Policy</a></h3>
 <p>N. Kim, <b>W. Choi</b>, D. Kim, and K. Jang</p>
 <p class="conference">Korea Robotics Society Annual Conference, <time>2027</time></p>
-<div class="actions"><button aria-expanded="false" aria-controls="kroc-summary">Summary</button><a href="#research">Demos ↑</a></div>
-<div id="kroc-summary" hidden><ol class="method"><li>Visual encoders</li><li>Action discrimination</li><li>Policy evaluation</li></ol><p>We tested whether pretrained visual encoders distinguish robot actions, evaluating visuomotor policies in simulation and on a Franka arm.</p></div>
+<div class="actions">
+<a href="https://kros.org/Session/SessionViewDetail.asp?sNO=221&amp;sRommNm=%B4%D9%C0%CC%BE%C6%B8%F3%B5%E5&amp;cNo=105&amp;AC=1">Program ↗</a>
+<button aria-controls="kroc-abstract" aria-expanded="false">Abstract</button>
+<button aria-controls="kroc-bib" aria-expanded="false">BibTeX</button>
+<a href="#research">Demos ↑</a></div>
+<div id="kroc-abstract" hidden>
+<p>Recent visuomotor policies, from small imitation-learning models to large vision-language-action models, mostly rely on visual encoders pretrained on large image or image-text datasets. However, whether such pretraining transfers to robot control has not been systematically verified. In this paper, we map robot actions into the latent space of frozen visual encoders to measure their action discriminability, and show that a small policy using only simple fixed filters achieves success rates competitive with pretrained encoders.</p><p>On LIBERO, fixed filters without learnable parameters achieved higher action discriminability than all three pretrained encoders: ResNet-50, Qwen2.5-VL, and DINOv2+SigLIP. Pretraining improved action discriminability over random initialization only for the ViT-based encoder and lowered it for ResNet-50.</p><p>Based on this observation, a policy using only these filters achieved success rates comparable to pretrained encoders across five LIBERO suites, with the highest success on the LIBERO-Long suite (92.1% vs. 87.2‒89.7%). On a real robot, it matched or exceeded all compared policies under unseen-object and paraphrased-instruction conditions (50.0% and 73.3%).</p>
+<p><strong>Keywords</strong> · Imitation Learning, Visuomotor Policy, Visual Representation, Contrastive Learning, Robot Manipulation</p>
+<a href="https://kros.org/Admin/Conference/PopAbstractView.asp?nNO=6036&amp;CODE=CC20260604">KRoC abstract ↗</a></div>
+<div id="kroc-bib" hidden><button class="copy" aria-live="polite">Copy BibTeX</button><pre>@misc{Kim_2027_KRoC,
+  title = {Do Pretrained Visual Encoders Discriminate Robot Actions? A Filter-Based Visuomotor Policy},
+  author = {Kim, Namyoon and Choi, Wonseok and Kim, Daekyum and Jang, Keunwoo},
+  howpublished = {Accepted poster, Korea Robotics Society Annual Conference (KRoC), MP4-53},
+  year = {2027},
+  url = {https://kros.org/Admin/Conference/PopAbstractView.asp?nNO=6036&amp;CODE=CC20260604}
+}</pre></div>
 </div></article>
 <article id="wacv-2025"><div class="venue"><strong>WACV</strong><a class="venue-preview-card" href="https://wacv2025.thecvf.com/"><img src="wacv-2025.webp" alt="WACV 2025 · Tucson, Arizona"></a><div class="citation-slot"><button type="button" aria-label="Show citation count" hidden></button><!--citation--><a class="cited" href="https://scholar.google.com/citations?view_op=view_citation&amp;user=VYQzVrIAAAAJ&amp;citation_for_view=VYQzVrIAAAAJ:u5HHmVD_uO8C">Cited by 8</a><!--/citation--></div></div><div>
 <h3><a href="https://arxiv.org/pdf/2411.05357">Enhancing Visual Classification using Comparative Descriptors</a></h3>
@@ -69,7 +83,7 @@
 </div>
 <div id="abstract" hidden><ol class="method"><li>Similar classes</li><li>Pairwise descriptions</li><li>CLIP classification</li></ol><p>Descriptions of a single image class can omit the details that distinguish it from similar classes. We ask a language model to compare related classes, then select descriptions that help CLIP tell them apart. We evaluate these comparative descriptors for zero-shot classification and use a few labeled examples to filter out unhelpful descriptions.</p>
 <a href="https://arxiv.org/abs/2411.05357">Full abstract ↗</a></div>
-<div id="bib" hidden><button id="copy" aria-live="polite">Copy BibTeX</button><pre>@inproceedings{Lee_2025_WACV,
+<div id="bib" hidden><button id="copy" class="copy" aria-live="polite">Copy BibTeX</button><pre>@inproceedings{Lee_2025_WACV,
   title = {Enhancing Visual Classification Using Comparative Descriptors},
   author = {Lee, Hankyeol and Seo, Gawon and Choi, Wonseok and Jung, Geunyoung and Song, Kyungwoo and Jung, Jiyoung},
   booktitle = {2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
@@ -83,7 +97,7 @@
 <dialog aria-label="Video player"><div><a id="external">Watch on YouTube ↗</a><button id="close">Close ×</button></div></dialog>
 <section id="experience"><h2>Research Experience</h2>
 <article><time id="start">Jan 2027</time><div><b><a href="https://cvlab.postech.ac.kr/">CV Lab · POSTECH</a></b><br><span id="focus">I’ll study vision-language-action models with Prof. Suha Kwak.</span></div></article>
-<article><time>Jun – Dec 2026</time><div><b><a href="https://pier-lab.kr/">PIER Lab · KIST</a></b> · Undergraduate Research Intern<br>Refined Igris-C teleoperation with Robros, helped deploy a stair-climbing policy on the G1, and co-authored a <a href="#kroc-2027">KRoC <time>2027</time> submission</a> on visuomotor policies.</div></article>
+<article><time>Jun – Dec 2026</time><div><b><a href="https://pier-lab.kr/">PIER Lab · KIST</a></b> · Undergraduate Research Intern<br>Refined Igris-C teleoperation with Robros, helped deploy a stair-climbing policy on the G1, and co-authored a <a href="#kroc-2027">KRoC <time>2027</time> paper</a> on visuomotor policies.</div></article>
 <article><time>Mar – Jun 2026</time><div><b><a href="https://kuaicv.com/">CV Lab · Korea University</a></b> · Undergraduate Research Intern<br>Studied how multiple agents learn to interact with objects using vision-based RL.</div></article>
 <article><time>Mar 2023 – Feb 2024</time><div><b><a href="https://rcv.uos.ac.kr/">RCV Lab · University of Seoul</a></b> · Undergraduate Research Intern<br>Co-authored a <a href="#wacv-2025">WACV <time>2025</time> paper</a> on comparative descriptors for image classification.</div></article>
 </section>

@@ -23,9 +23,9 @@ document.querySelectorAll('.actions button').forEach(button=>{
     button.setAttribute('aria-expanded',String(!panel.hidden));
   };
 });
-const copy = document.querySelector('#copy');
+for (const copy of document.querySelectorAll('.copy')) {
 copy.onclick=async()=>{
-  const bib=document.querySelector('#bib pre');
+  const bib=copy.parentElement.querySelector('pre');
   try{
     await navigator.clipboard.writeText(bib.innerText);
     copy.textContent='Copied ✓';
@@ -36,6 +36,7 @@ copy.onclick=async()=>{
   setTimeout(()=>copy.textContent='Copy BibTeX',2200);
 };
 
+}
 const player=document.querySelector('dialog');
 for(const link of document.querySelectorAll('.play')){
   link.onclick=event=>{
